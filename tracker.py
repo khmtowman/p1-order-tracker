@@ -8,6 +8,9 @@ class Order:
     def total(self):
         return self.qty * self.price
 
+    def __str__(self):
+        return f"{self.item} x{self.qty} @ {self.price} = {self.total()}"
+
 # save("orders.txt") on a Tracker holding Order("pen", 3, 10) -> 
 class Tracker:
     def __init__(self, orders=None):
