@@ -8,6 +8,7 @@ class Order:
     def total(self):
         return self.qty * self.price
 
+# save("orders.txt") on a Tracker holding Order("pen", 3, 10) -> 
 class Tracker:
     def __init__(self, orders=None):
         if orders is None:
@@ -30,8 +31,22 @@ class Tracker:
             total_r += order.total()
         return total_r
 
-t = Tracker()
-print(t.add_order(Order("pen", 3, 10)))
-print(t.add_order(Order("cup", 2, 5)))
-print(t.orders)
-print(t.total_revenue())
+    def save(self, path):
+        with open(path, "w") as f:
+            for order in self.orders:
+                f.write(f"{order.item},{order.qty},{order.price}\n")
+
+# load("orders.txt") with the file lines pen,3,10 and cup,2,5 -> a Tracker whose total_revenue() is 40
+def load(path):
+    orders = []
+    try:
+        with open(path, "r") as f:
+            for line in f:
+                line = line.strip().split(',')
+                orders.append(Order(line[0], int(line[1]), int(line[2])))
+    except FileNotFoundError:
+        return Tracker()
+    return Tracker(orders)
+
+
+
