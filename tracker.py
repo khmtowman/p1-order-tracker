@@ -1,0 +1,37 @@
+# order("pen", 3, 10) -> total be - 30 
+class Order:
+    def __init__(self, item, qty, price):
+        self.item = item
+        self.qty = qty
+        self.price = price
+
+    def total(self):
+        return self.qty * self.price
+
+class Tracker:
+    def __init__(self, orders=None):
+        if orders is None:
+            orders = []
+        self.orders = orders
+
+    # add_order(Order("pen", 0, 10)) -> ? => "Invalid quantity"
+    def add_order(self, order):
+        if order.qty <= 0:
+            return "Invalid quantity"
+        else:
+            self.orders.append(order)
+        return f"{order.item} {order.qty} added"
+
+    # Tracker().total_revenue() -> since Invalid quantity so revenue gives 0 since no order gets to be listed
+    # a Tracker holding Order("pen", 3, 10) and Order("cup", 2, 5) -> 40
+    def total_revenue(self):
+        total_r = 0
+        for order in self.orders:
+            total_r += order.total()
+        return total_r
+
+t = Tracker()
+print(t.add_order(Order("pen", 3, 10)))
+print(t.add_order(Order("cup", 2, 5)))
+print(t.orders)
+print(t.total_revenue())
