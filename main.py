@@ -25,5 +25,6 @@ while True:
     if terminal == "list":
         for order in t.orders:
             print(order)
-        # left: total, save actions; README; GitHub repo + push
-
+    if terminal == "total":
+        print(t.total_revenue())
+        # left: save action; README; GitHub repo + push
